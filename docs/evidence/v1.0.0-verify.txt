@@ -1,0 +1,57 @@
+
+=== Toolchain ===
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Ubuntu clang version 21.1.8 (6ubuntu1)
+valgrind-3.26.0
+Linux 6.18.58.1-microsoft-standard-WSL2
+
+=== Version under test ===
+v1.0.0-3-g516e268-dirty
+
+=== Unit tests: GCC with AddressSanitizer and UndefinedBehaviorSanitizer ===
+6 tests, 0 failed
+
+=== Unit tests: Clang ===
+6 tests, 0 failed
+
+=== Structural coverage of AFRM/afrm.h (GCC, gcovr) ===
+AFRM/afrm.h                                   17      16    94%   30
+AFRM/afrm.h                                   24      14    58%   28,29,30,31,34
+
+=== Mutation test ===
+mutants=20 killed=10 survived=10 score=50.0% (did not compile: 0)
+line 28: || -> && | if (!std::isfinite(s.initialFuelKg) || !std::isfinite(s.distanceKm) ||
+line 28: || -> && | if (!std::isfinite(s.initialFuelKg) || !std::isfinite(s.distanceKm) ||
+line 29: || -> && | !std::isfinite(s.burnRateKgPerKm) || !std::isfinite(s.reserveFuelKg))
+line 31: < -> <= | if (s.initialFuelKg < 0.0)      return "initial fuel cannot be negative";
+line 31: 0.0 -> 1.0 | if (s.initialFuelKg < 0.0)      return "initial fuel cannot be negative";
+line 32: <= -> < | if (s.distanceKm <= 0.0)        return "distance must be greater than zero";
+line 32: 0.0 -> 1.0 | if (s.distanceKm <= 0.0)        return "distance must be greater than zero";
+line 33: 0.0 -> 1.0 | if (s.burnRateKgPerKm <= 0.0)   return "burn rate must be greater than zero";
+line 34: < -> <= | if (s.reserveFuelKg < 0.0)      return "reserve fuel cannot be negative";
+line 34: 0.0 -> 1.0 | if (s.reserveFuelKg < 0.0)      return "reserve fuel cannot be negative";
+
+=== Exact-arithmetic boundary oracle ===
+cases=200000 on_boundary=100583 below=99417 false_met=0 false_below=40554
+
+=== Valgrind memcheck on the application ===
+    in use at exit: 0 bytes in 0 blocks
+All heap blocks were freed -- no leaks are possible
+ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+=== Static analysis: clang-tidy ===
+findings: 0
+
+=== Profiling ===
+median 4.9 ns per assessment (min 4.3, max 6.0, 7 runs of 20000000)
+5409 ns to format one scenario's output
+1,967,624 (100.0%)  PROGRAM TOTALS
+  112,274 ( 5.71%)  ???:(below main) [/mnt/c/Users/gabri/source/repos/AFRM/build-verify/app_prof]
+  112,091 ( 5.70%)  ./csu/../sysdeps/nptl/libc_start_call_main.h:(below main) [/usr/lib/x86_64-linux-gnu/libc.so.6]
+  101,588 ( 5.16%)  /mnt/c/Users/gabri/source/repos/AFRM/AFRM/AFRM.cpp:main [/mnt/c/Users/gabri/source/repos/AFRM/build-verify/app_prof]
+   91,799 ( 4.67%)  /usr/include/c++/15/bits/ostream.h:main
+ .           int main()
+ .                   const std::string error = validateScenario(s);
+peak heap bytes: 78288
+
+=== Done ===

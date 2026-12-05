@@ -1,0 +1,52 @@
+
+=== Toolchain ===
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Ubuntu clang version 21.1.8 (6ubuntu1)
+valgrind-3.26.0
+Linux 6.18.58.1-microsoft-standard-WSL2
+
+=== Version under test ===
+v1.0.0-3-g516e268-dirty
+
+=== Unit tests: GCC with AddressSanitizer and UndefinedBehaviorSanitizer ===
+34 tests, 0 failed
+
+=== Unit tests: Clang ===
+34 tests, 0 failed
+
+=== Structural coverage of AFRM/afrm.h (GCC, gcovr) ===
+AFRM/afrm.h                                   51      50    98%   135
+AFRM/afrm.h                                   52      51    98%   139
+
+=== Mutation test ===
+mutants=34 killed=34 survived=0 score=100.0% (did not compile: 0)
+
+
+=== Exact-arithmetic boundary oracle ===
+cases=200000 on_boundary=100583 below=99417 false_met=0 false_below=0
+
+=== Back-to-back comparison with v1.0.0 ===
+flights=2000000 calc_differences=0 consistent=2000000 rounded_at_boundary=0 unexplained=0
+v2 status counts: SAFE=383914 MARGINAL=638748 RESERVE_BREACH=33818 INSUFFICIENT=943520 INVALID=0
+
+=== Valgrind memcheck on the application ===
+    in use at exit: 0 bytes in 0 blocks
+All heap blocks were freed -- no leaks are possible
+ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+=== Static analysis: clang-tidy ===
+findings: 0
+
+=== Profiling ===
+median 11.6 ns per assessment (min 10.3, max 12.2, 7 runs of 20000000)
+6503 ns to format one scenario's output
+2,014,220 (100.0%)  PROGRAM TOTALS
+  151,342 ( 7.51%)  ???:(below main) [/mnt/c/Users/gabri/source/repos/AFRM/build-verify/app_prof]
+  151,159 ( 7.50%)  ./csu/../sysdeps/nptl/libc_start_call_main.h:(below main) [/usr/lib/x86_64-linux-gnu/libc.so.6]
+  140,618 ( 6.98%)  /mnt/c/Users/gabri/source/repos/AFRM/AFRM/AFRM.cpp:main [/mnt/c/Users/gabri/source/repos/AFRM/build-verify/app_prof]
+  128,939 ( 6.40%)  /usr/include/c++/15/bits/ostream.h:main
+ .           int main()
+ .                   const FuelAssessment a = assessFlight(s);
+peak heap bytes: 78352
+
+=== Done ===
