@@ -1,2 +1,4 @@
-﻿  AFRMTests.cpp
+﻿  pch.cpp
+  AFRMTests.cpp
+     Creating library C:\Users\gabri\source\repos\AFRM\x64\Debug\AFRMTests.lib and object C:\Users\gabri\source\repos\AFRM\x64\Debug\AFRMTests.exp
   AFRMTests.vcxproj -> C:\Users\gabri\source\repos\AFRM\x64\Debug\AFRMTests.dll
